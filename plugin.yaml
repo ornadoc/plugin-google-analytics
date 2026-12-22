@@ -1,0 +1,4 @@
+name: google-analytics
+version: 1.0.0
+description: "Adds Google Analytics (gtag.js) to every page of a website, with an optional cookie consent banner"
+head: [bash, ./ga.sh]
