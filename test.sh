@@ -64,6 +64,13 @@ for bad in 'GA_CONSENT_TEXT=nope.orna|is not a file' 'GA_CONSENT_TEXT=../outside
   expect "$tmp/d7.log" "${bad#*|}"
 done
 
+# A page layout this version does not know stops with a message, not silently.
+printf '#!/usr/bin/env bash\necho "<body>new layout</body>" >"${@: -1}"\n' >"$tmp/fake-orna"
+chmod +x "$tmp/fake-orna"
+if ORNA="$tmp/fake-orna" ORNA_ROOT="$site" GA_ID=G-ABC123 GA_CONSENT=on GA_CONSENT_TEXT=/legal/_consent.orna \
+  bash "$here/ga.sh" >/dev/null 2>"$tmp/layout.log"; then echo "FAIL unknown layout built" >&2; fail=1; fi
+expect "$tmp/layout.log" 'orna plugin update'
+
 # No ID: pages stay as they are. Single documents never get the tag.
 rm "$site/.ornarc"
 build d8

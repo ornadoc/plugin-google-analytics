@@ -86,7 +86,8 @@ consent_html() {
           r = r substr(s, 1, st - 1) substr(a, 1, eq) resolve(substr(a, eq + 1, ln - eq - 1)) "\""
           s = substr(s, st + ln)
         }
-        printf "%s", r s }'
+        printf "%s", r s }' ||
+    fail "could not find the page content of $text as built by orna. The plugin may be older than orna: update it with \`orna plugin update\`"
 }
 
 # The banner waits in a <template> until the page has loaded; the tag loads only
